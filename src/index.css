@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Dark gaming theme - always dark */
+    --background: 220 20% 6%;
+    --foreground: 0 0% 95%;
+
+    --card: 220 18% 10%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 220 18% 10%;
+    --popover-foreground: 0 0% 95%;
+
+    /* Fiery orange primary */
+    --primary: 24 95% 53%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Dark secondary */
+    --secondary: 220 15% 15%;
+    --secondary-foreground: 0 0% 90%;
+
+    --muted: 220 15% 18%;
+    --muted-foreground: 220 10% 55%;
+
+    /* Cyan accent for glow effects */
+    --accent: 185 90% 50%;
+    --accent-foreground: 220 20% 6%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 20%;
+    --input: 220 15% 15%;
+    --ring: 24 95% 53%;
+
+    --radius: 0.75rem;
+
+    /* Custom gaming colors */
+    --fire-orange: 24 95% 53%;
+    --fire-red: 4 90% 55%;
+    --electric-cyan: 185 90% 50%;
+    --neon-glow: 185 100% 60%;
+    --dark-surface: 220 18% 8%;
+
+    --sidebar-background: 220 18% 8%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 24 95% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 15% 15%;
+    --sidebar-accent-foreground: 0 0% 90%;
+    --sidebar-border: 220 15% 20%;
+    --sidebar-ring: 24 95% 53%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+/* Custom Gaming Styles */
+@layer components {
+  .text-gradient {
+    @apply bg-gradient-to-r from-fire-orange to-fire-red bg-clip-text text-transparent;
+  }
+
+  .gaming-card {
+    @apply relative rounded-xl bg-card border border-border/50 backdrop-blur-sm;
+    background: linear-gradient(
+      135deg,
+      hsl(220 18% 10%) 0%,
+      hsl(220 18% 8%) 100%
+    );
+  }
+
+  .gaming-card-glow {
+    @apply shadow-glow-orange;
+  }
+
+  .gaming-input {
+    @apply w-full px-4 py-3 rounded-lg bg-secondary border border-border/50 
+           text-foreground placeholder:text-muted-foreground
+           focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50
+           transition-all duration-200;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .preview-area {
+    @apply rounded-lg bg-muted/50 border border-border/30;
+    background: linear-gradient(
+      135deg,
+      hsl(220 15% 12%) 0%,
+      hsl(220 15% 8%) 100%
+    );
+  }
+
+  .copy-button {
+    @apply flex items-center justify-center gap-2 px-6 py-4 rounded-xl
+           font-display font-semibold text-lg
+           bg-gradient-fire text-primary-foreground
+           shadow-glow-orange hover:shadow-glow-orange-lg
+           transform hover:scale-[1.02] active:scale-[0.98]
+           transition-all duration-200;
+  }
+
+  .feature-pill {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full
+           text-xs font-medium bg-secondary/80 text-muted-foreground
+           border border-border/50;
+  }
+}
+
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800&display=swap');
